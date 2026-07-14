@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Login — Helly & Chilly Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .admin-wrap{max-width:900px;margin:0 auto;padding:50px 24px 90px;}
+  .login-box{max-width:380px;margin:80px auto;background:var(--white);padding:30px;border-radius:var(--radius);box-shadow:var(--shadow);text-align:center;}
+  .login-box input{width:100%;padding:12px;border:1px solid var(--cream-dark);border-radius:8px;margin:14px 0;font-size:.95rem;}
+  .login-box button{width:100%;background:var(--maroon);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:700;}
+  #adminApp{display:none;}
+  .admin-section{margin-bottom:40px;}
+  .admin-section h3{font-family:var(--serif);color:var(--maroon);}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .settings-grid label{font-size:.8rem;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:4px;}
+  .settings-grid input{width:100%;padding:9px 10px;border:1px solid var(--cream-dark);border-radius:8px;}
+  .save-msg{color:#245430;font-size:.85rem;margin-top:8px;display:none;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav class="container nav">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Helly & Chilly Café logo">
+      <span><span class="brand-name">Helly &amp; Chilly</span><br><span class="brand-tag">Owner Panel</span></span>
+    </a>
+    <a href="index.html" class="btn btn-outline">← Back to site</a>
+  </nav>
+</header>
+
+<div class="admin-wrap">
+
+  <div class="login-box" id="loginBox">
+    <h2 style="font-family:var(--serif);color:var(--maroon);">Owner Login</h2>
+    <p style="color:var(--ink-soft);font-size:.9rem;">Enter the admin password to edit the menu, prices and delivery settings.</p>
+    <input type="password" id="pwInput" placeholder="Admin password">
+    <button onclick="tryLogin()">Login</button>
+    <p id="loginErr" style="color:#B23B3B;font-size:.82rem;display:none;">Incorrect password. Try again.</p>
+  </div>
+
+  <div id="adminApp">
+    <div class="admin-section">
+      <h3>Café settings</h3>
+      <p style="color:var(--ink-soft);font-size:.88rem;">These control the delivery-fee auto-calculation on the website. Stand at the café and tap the button below to auto-fill the coordinates — no need to look them up manually on Google Maps.</p>
+      <button type="button" class="locate-btn" id="detectCafeBtn" style="margin-bottom:14px;" onclick="detectCafeLocation()">📍 Detect café location automatically</button>
+      <div class="distance-info" id="cafeLocateInfo" style="display:none;margin-bottom:14px;"></div>
+      <div class="settings-grid">
+        <div><label>Café latitude</label><input id="setLat" type="number" step="any"></div>
+        <div><label>Café longitude</label><input id="setLng" type="number" step="any"></div>
+        <div><label>Free delivery radius (km)</label><input id="setFreeKm" type="number" step="1"></div>
+        <div><label>Max delivery radius (km)</label><input id="setMaxKm" type="number" step="1"></div>
+        <div><label>Charge as soon as you cross free radius (₹)</label><input id="setFirstFee" type="number" step="1"></div>
+        <div><label>Extra charge per additional km (₹)</label><input id="setPerKm" type="number" step="1"></div>
+      </div>
+      <h3 style="margin-top:26px;">Change admin password</h3>
+      <div class="settings-grid">
+        <div><label>New password</label><input id="setPassword" type="text"></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="saveAllSettings()">Save Settings</button>
+      <p class="save-msg" id="settingsSaved">Saved ✓</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>Menu editor</h3>
+      <p style="color:var(--ink-soft);font-size:.88rem;">Add, rename or reprice items. Changes appear on the website immediately (in this browser). Use "Add category" for a whole new section like Milkshakes or Desserts.</p>
+      <div id="catEditor"></div>
+      <button class="small-btn" style="margin-top:10px;" onclick="addCategory()">+ Add category</button>
+      <br><button class="btn btn-primary" style="margin-top:16px;" onclick="saveMenuFromEditor()">Save Menu</button>
+      <button class="small-btn danger" style="margin-top:16px;margin-left:10px;" onclick="resetMenu()">Reset to default menu</button>
+      <p class="save-msg" id="menuSaved">Saved ✓</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>Notes</h3>
+      <ul style="color:var(--ink-soft);font-size:.87rem;">
+        <li>Orders are sent to the owner's WhatsApp (+91 91604 75130) — no separate order inbox needed.</li>
+        <li>This admin panel stores settings in this browser only. If you manage the site from more than one device, changes made on one device won't automatically appear on another — for multi-device sync, the site would need a small backend/database added later.</li>
+        <li>To change the WhatsApp order number, edit the <code>OWNER_PHONE</code> value near the top of <code>script.js</code>.</li>
+        <li>The website is open for ordering from 11:00 AM to 12:30 AM daily. Outside these hours, customers can still browse the menu but can't place an order. To change these hours, edit <code>STORE_OPEN_MIN</code> and <code>STORE_CLOSE_MIN</code> near the top of <code>script.js</code>.</li>
+        <li>Every Saturday and Sunday, a 10% discount is automatically applied to the order subtotal (not the delivery charge).</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function detectCafeLocation(){
+  const infoEl = document.getElementById("cafeLocateInfo");
+  infoEl.style.display = "block";
+  if(!navigator.geolocation){
+    infoEl.className = "distance-info err";
+    infoEl.textContent = "Location isn't supported on this browser — please enter latitude/longitude manually.";
+    return;
+  }
+  infoEl.className = "distance-info";
+  infoEl.textContent = "Detecting your current location…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    const { latitude, longitude } = pos.coords;
+    document.getElementById("setLat").value = latitude.toFixed(6);
+    document.getElementById("setLng").value = longitude.toFixed(6);
+    infoEl.className = "distance-info ok";
+    infoEl.textContent = `Detected: ${latitude.toFixed(6)}, ${longitude.toFixed(6)} (accurate to about ${Math.round(pos.coords.accuracy)}m). Click "Save Settings" below to apply.`;
+  }, err => {
+    infoEl.className = "distance-info err";
+    let msg = "Couldn't detect your location. ";
+    if(err.code === err.PERMISSION_DENIED) msg += "Please allow location access in your browser and try again.";
+    else msg += "Please enter latitude/longitude manually instead.";
+    infoEl.textContent = msg;
+  }, { enableHighAccuracy: true, timeout: 10000 });
+}
+
+function tryLogin(){
+  const pw = document.getElementById("pwInput").value;
+  if(pw === settings.adminPassword){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("adminApp").style.display = "block";
+  } else {
+    document.getElementById("loginErr").style.display = "block";
+  }
+}
+
+function initAdmin(){
+  document.getElementById("setLat").value = settings.cafeLat;
+  document.getElementById("setLng").value = settings.cafeLng;
+  document.getElementById("setFreeKm").value = settings.freeKm;
+  document.getElementById("setMaxKm").value = settings.maxKm;
+  document.getElementById("setFirstFee").value = settings.firstChargedFee;
+  document.getElementById("setPerKm").value = settings.perKmAfter;
+  document.getElementById("setPassword").value = settings.adminPassword;
+  renderCatEditor();
+}
+
+function saveAllSettings(){
+  settings.cafeLat = parseFloat(document.getElementById("setLat").value);
+  settings.cafeLng = parseFloat(document.getElementById("setLng").value);
+  settings.freeKm = parseInt(document.getElementById("setFreeKm").value);
+  settings.maxKm = parseInt(document.getElementById("setMaxKm").value);
+  settings.firstChargedFee = parseInt(document.getElementById("setFirstFee").value);
+  settings.perKmAfter = parseInt(document.getElementById("setPerKm").value);
+  settings.adminPassword = document.getElementById("setPassword").value || settings.adminPassword;
+  saveSettings();
+  const el = document.getElementById("settingsSaved");
+  el.style.display = "block"; setTimeout(()=>el.style.display="none", 2000);
+}
+
+function renderCatEditor(){
+  const wrap = document.getElementById("catEditor");
+  wrap.innerHTML = menu.map((section, ci) => `
+    <div class="admin-panel" style="padding:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <input value="${section.cat}" style="font-weight:700;font-size:1rem;border:none;background:transparent;font-family:var(--serif);color:var(--maroon);"
+          onchange="menu[${ci}].cat=this.value">
+        <button class="small-btn danger" onclick="removeCategory(${ci})">Remove category</button>
+      </div>
+      ${section.items.map((item, ii) => `
+        <div class="admin-row">
+          <input value="${item[0]}" onchange="menu[${ci}].items[${ii}][0]=this.value">
+          <input type="number" value="${item[1]}" onchange="menu[${ci}].items[${ii}][1]=parseInt(this.value)||0">
+          <select onchange="menu[${ci}].items[${ii}][2]=(this.value==='veg')">
+            <option value="veg" ${item[2]===true?"selected":""}>Veg</option>
+            <option value="nonveg" ${item[2]===false?"selected":""}>Non-veg</option>
+          </select>
+          <button class="small-btn danger" onclick="removeItem2(${ci},${ii})">✕ Remove</button>
+        </div>
+      `).join("")}
+      <button class="small-btn" onclick="addItemToCat(${ci})">+ Add item</button>
+    </div>
+  `).join("");
+}
+function addCategory(){
+  menu.push({ cat: "New Category", items: [["New Item", 0, true]] });
+  renderCatEditor();
+}
+function removeCategory(ci){
+  if(confirm("Remove this whole category?")){ menu.splice(ci,1); renderCatEditor(); }
+}
+function addItemToCat(ci){
+  menu[ci].items.push(["New Item", 0, true]);
+  renderCatEditor();
+}
+function removeItem2(ci, ii){
+  menu[ci].items.splice(ii,1);
+  renderCatEditor();
+}
+function saveMenuFromEditor(){
+  saveMenu();
+  const el = document.getElementById("menuSaved");
+  el.style.display = "block"; setTimeout(()=>el.style.display="none", 2000);
+}
+function resetMenu(){
+  if(confirm("Reset the whole menu back to the default list? This can't be undone.")){
+    menu = JSON.parse(JSON.stringify(DEFAULT_MENU));
+    saveMenu();
+    renderCatEditor();
+  }
+}
+</script>
+</body>
+</html>

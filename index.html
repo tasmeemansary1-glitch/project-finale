@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helly & Chilly Café — Shawarma, Pizza & More | Mahbubnagar</title>
+<meta name="description" content="Order shawarma, pizza, burgers, pasta and more online from Helly & Chilly Café, New Town, Mahbubnagar. Free delivery within 3km, dine-in & takeaway available.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>📍 New Town, Mahbubnagar, Telangana &nbsp;·&nbsp; 🕚 Open 11:00 AM – 12:30 AM</span>
+    <span style="display:flex;align-items:center;gap:14px;">
+      <span id="storeStatusBadge" class="store-status"></span>
+      <a href="tel:+919160475130">📞 Call to order: +91 91604 75130</a>
+    </span>
+  </div>
+</div>
+
+<header class="site">
+  <nav class="container nav">
+    <a href="#top" class="brand">
+      <img src="logo.png" alt="Helly & Chilly Café logo">
+      <span>
+        <span class="brand-name">Helly &amp; Chilly</span><br>
+        <span class="brand-tag">Café</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#menu">Menu</a>
+      <a href="#how">How to Order</a>
+      <a href="#delivery">Delivery Area</a>
+      <a href="#contact">Contact</a>
+      <a href="admin.html">Owner Login</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="cart-btn" id="cartOpenBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <div>
+      <img src="logo.png" alt="Helly & Chilly Café logo" class="hero-logo">
+      <span class="eyebrow">New Town · Mahbubnagar</span>
+      <h1>Rolled fresh. <br><em>Baked hot.</em> Delivered fast.</h1>
+      <p>From late-night shawarma rolls to wood-fired pizza, Helly &amp; Chilly Café brings Mahbubnagar's favourite street-café flavours straight to your door — or your table.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">Order Now</a>
+        <a href="#delivery" class="btn btn-outline">Check Delivery Area</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-row">
+        <div class="ic">🌯</div>
+        <div><h4>12 Shawarma varieties</h4><p>From ₹49 mini rolls to loaded special shawarma.</p></div>
+      </div>
+      <div class="hero-badge-row">
+        <div class="ic">🍕</div>
+        <div><h4>10 Pizza varieties</h4><p>Veg &amp; non-veg, oven-fresh, made to order.</p></div>
+      </div>
+      <div class="hero-badge-row">
+        <div class="ic">🛵</div>
+        <div><h4>Free delivery within 3 km</h4><p>Auto-calculated from your location — no guesswork.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head">
+      <h2>How to order home delivery</h2>
+      <p>Four quick steps and your order lands straight on the café owner's phone — no app, no sign-up.</p>
+    </div>
+    <div class="flourish">
+      <svg viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 11 C20 2, 30 20, 45 11 S70 2, 85 11 S105 20, 118 11"/></svg>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>Pick your food</h4>
+        <p>Browse the menu below and tap “+” to add shawarma, pizza and more to your cart.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>Choose delivery</h4>
+        <p>In the cart, select Home Delivery, then tap “Use my location” — we'll work out the exact delivery charge.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>Add your details</h4>
+        <p>Enter your name, phone number and address so the café can reach you.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h4>Send on WhatsApp</h4>
+        <p>Tap “Place Order” — it opens WhatsApp with your order ready to send to the café owner's phone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt-bg" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <h2>Our Menu</h2>
+      <p>Prices in ₹. Tap a category to filter, or browse everything at once.</p>
+    </div>
+    <div class="flourish"><svg viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 11 C20 2, 30 20, 45 11 S70 2, 85 11 S105 20, 118 11"/></svg></div>
+    <p class="closed-note" id="closedNote" style="display:none;"></p>
+    <p class="menu-note">🌱 = veg &nbsp; 🔴 = non-veg. Prices shown already include the latest revision. The café owner can edit, rename, reprice or add new items any time from the Owner Login admin panel.</p>
+    <p class="weekend-note" id="weekendNote" style="display:none;">🎉 It's the weekend! Enjoy <strong>10% off</strong> your total on every order today.</p>
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div id="menuWrap"></div>
+  </div>
+</section>
+
+<section class="section" id="delivery">
+  <div class="container">
+    <div class="section-head">
+      <h2>Delivery Area &amp; Charges</h2>
+      <p>We auto-detect your distance from the café to work out the delivery fee — right up to our <span class="maxKmLabel">7</span> km limit.</p>
+    </div>
+    <div class="flourish"><svg viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 11 C20 2, 30 20, 45 11 S70 2, 85 11 S105 20, 118 11"/></svg></div>
+    <div class="zone-wrap">
+      <div class="zone-map">
+        <div class="ring"></div>
+        <p style="text-align:center;font-size:.85rem;color:var(--ink-soft);">Rings show approx. 1 km bands from the café in New Town, Mahbubnagar.</p>
+      </div>
+      <table class="zone-table">
+        <thead><tr><th>Distance from café</th><th>Delivery charge</th></tr></thead>
+        <tbody id="zoneTableBody"></tbody>
+      </table>
+    </div>
+    <p style="text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:18px;">Beyond <span class="maxKmLabel">7</span> km we currently can't deliver — please call us and we'll do our best, or choose takeaway.</p>
+  </div>
+</section>
+
+<section class="section alt-bg" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2>Visit or Call Us</h2>
+    </div>
+    <div class="flourish"><svg viewBox="0 0 120 22" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 11 C20 2, 30 20, 45 11 S70 2, 85 11 S105 20, 118 11"/></svg></div>
+    <div style="text-align:center;">
+      <p style="font-size:1.05rem;">📍 Helly &amp; Chilly Café, New Town, Mahbubnagar, Telangana</p>
+      <p style="font-size:1.05rem;">📞 <a href="tel:+919160475130" style="color:var(--maroon);font-weight:700;">+91 91604 75130</a></p>
+      <p style="color:var(--ink-soft);">Dine-in · Takeaway · Home Delivery</p>
+      <p style="color:var(--ink-soft);">🕚 Open daily: 11:00 AM – 12:30 AM</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h5>Helly &amp; Chilly Café</h5>
+        <p>Shawarma, pizza and café favourites from New Town, Mahbubnagar — for dine-in, takeaway, or delivered to your door.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <div class="foot-links">
+          <a href="#menu">Menu</a>
+          <a href="#delivery">Delivery Area</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms &amp; Conditions</a>
+          <a href="admin.html">Owner Login</a>
+        </div>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>New Town, Mahbubnagar<br>Telangana, India</p>
+        <p>🕚 11:00 AM – 12:30 AM, daily</p>
+        <p><a href="tel:+919160475130">+91 91604 75130</a></p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Helly &amp; Chilly Café. All rights reserved.</span>
+      <span>Made with ❤️ in Mahbubnagar</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/919160475130?text=Hi%20Helly%20%26%20Chilly%20Caf%C3%A9%2C%20I%27d%20like%20to%20ask%20about..." target="_blank" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="white"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 1.9 6.5L4 29l7.7-1.9c1.8 1 3.9 1.6 6.1 1.6h.1c6.6 0 12-5.4 12-12S22.5 3 16 3zm0 21.8c-2 0-3.9-.6-5.5-1.5l-.4-.2-4.6 1.2 1.2-4.5-.3-.5C5.5 18 4.9 16.6 4.9 15c0-6.1 4.9-11 11-11 6.1 0 11 4.9 11 11s-4.9 10.8-11 10.8zm6-8.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3s0-.5.1-.6.3-.4.4-.5.2-.3.3-.5.1-.4 0-.5c-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1-1.1 2.5 1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.3 4.7.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Order</h3>
+    <button class="drawer-close" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="order-type-toggle">
+      <button type="button" class="active" data-type="delivery">Home Delivery</button>
+      <button type="button" data-type="takeaway">Takeaway</button>
+      <button type="button" data-type="dinein">Dine-in</button>
+    </div>
+
+    <form id="checkoutForm" class="form-grid">
+      <div>
+        <label for="custName">Your name</label>
+        <input id="custName" type="text" required placeholder="e.g. Ravi Kumar">
+      </div>
+      <div>
+        <label for="custPhone">Phone number</label>
+        <input id="custPhone" type="tel" required placeholder="10-digit mobile number">
+      </div>
+      <div id="locateWrap">
+        <button type="button" class="locate-btn" id="locateBtn">📍 Use my location (auto-detects address &amp; delivery charge)</button>
+        <div class="distance-info" id="distanceInfo"></div>
+      </div>
+      <div id="addressWrap">
+        <label for="custAddress">Delivery address <span style="font-weight:400;color:var(--ink-soft);">(auto-filled — edit only if you'd like to add a landmark)</span></label>
+        <textarea id="custAddress" rows="2" placeholder="Tap 'Use my location' above to auto-fill this"></textarea>
+      </div>
+
+      <div class="total-row"><span>Subtotal</span><span id="subtotalVal">₹0</span></div>
+      <div class="total-row discount-row" id="discountRow" style="display:none;"><span>Weekend discount (10%)</span><span id="discountVal">−₹0</span></div>
+      <div class="total-row"><span>Delivery charge</span><span id="deliveryVal">—</span></div>
+      <div class="total-row grand"><span>Total</span><span id="grandVal">₹0</span></div>
+
+      <button type="submit" class="checkout-btn" id="checkoutBtn" disabled>Place Order on WhatsApp</button>
+      <p style="font-size:.75rem;color:var(--ink-soft);text-align:center;margin:6px 0 0;">Tapping this opens WhatsApp with your order pre-filled, sent directly to the café owner.</p>
+    </form>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
